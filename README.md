@@ -13,6 +13,7 @@
 - **方式一：SkillHub 商店一键安装**：前往 [SkillHub · 中文公文写作Pro](https://skillhub.cn/skills/user_f3d82da7/official-writing-pro)
 - **方式二：GitHub 直接下载安装**：前往本仓库 [Releases](https://github.com/gongyu0918-debug/official-writing-pro-client/releases/latest) 下载 `official-writing-pro-payskill-v1.0.6.zip`，解压后将文件夹放入你的 Agent `skills/` 目录（支持 Claude Code、Codex、Cursor、OpenClaw 等主流宿主）即可直接用自然语言调用。
 - **新设备免费试 1 次**：安装后直接对 AI 说「帮我领取公文写作 Pro 新设备免费体验」。
+- **爱发电创作者主页（通用月卡激活码）**：[https://afdian.com/a/gongwenpro](https://afdian.com/a/gongwenpro)
 
 ---
 
