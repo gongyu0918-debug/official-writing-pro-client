@@ -1,37 +1,7 @@
-Chinese Official Writing Pro — Cloud Client License (Source-Available)
+Copyright (c) 2026 电纸蝴蝶 (gongyu0918-debug). All rights reserved.
 
-Copyright (c) 2026 gongyu0918-debug (电纸蝴蝶). All rights reserved.
+本仓库为《中文公文写作 Pro》付费云端服务的官方客户端安装包与使用文档。
 
-1. Scope (What This Repository Contains)
-   This repository publishes ONLY the lightweight client wrapper and usage
-   documentation (`SKILL.md`, `README.md`, `HOW_TO_USE.md`, and
-   `scripts/payskill_client.py`) for connecting AI agents to the hosted
-   "中文公文写作 Pro" cloud service. The source code is made publicly visible
-   strictly for security transparency, user inspection, and convenient installation.
-
-2. Cloud Service & Pro Assets Excluded
-   All server-side writing rules, review heuristics, domain lexicons, GB/T 9704
-   templates, rendering pipelines, and hosted APIs remain proprietary closed-source
-   assets of the author and are NOT licensed under MIT or any open-source license.
-
-3. Permitted Use
-   You may download, inspect, and install this client for personal or internal
-   organizational use to access the official "中文公文写作 Pro" cloud service in
-   accordance with its published terms and fair-use limits.
-
-4. Restrictions
-   Without prior written permission from the author, you may NOT:
-   - Redistribute, rebrand, or repackage this client as a competing or white-label
-     commercial product;
-   - Bypass authentication, quota enforcement, rate limits, or security controls;
-   - Use automated scripts to probe, scrape, or extract server-side rules or assets.
-
-5. Open-Source MIT Edition
-   If you need a fully open-source, locally runnable version under the MIT License,
-   please use the author's open-source repository:
-   https://github.com/gongyu0918-debug/chinese-official-writing-skill
-
-6. Disclaimer
-   THE CLIENT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND.
-   Users remain solely responsible for reviewing factual accuracy, authority
-   boundaries, compliance, and confidentiality before formal document issuance.
+1. 允许个人或单位下载、安装并连接官方云端服务正常使用（新设备可免费体验 1 次，超出后按公布标准付费使用）。
+2. 未经作者书面许可，禁止商业转售、去标冒充、绕过计费或恶意探测接口。
+3. 本工具仅作起草与核稿辅助，正式发文前请使用方自行完成事实、权责与保密终审。
