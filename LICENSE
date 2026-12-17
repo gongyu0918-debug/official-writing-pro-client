@@ -1,20 +1,37 @@
-MIT License
+Chinese Official Writing Pro — Cloud Client License (Source-Available)
 
-Copyright 2026 chinese-official-writing contributors
+Copyright (c) 2026 gongyu0918-debug (电纸蝴蝶). All rights reserved.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy of this
-software and associated documentation files (the "Software"), to deal in the Software
-without restriction, including without limitation the rights to use, copy, modify,
-merge, publish, distribute, sublicense, and/or sell copies of the Software, and to
-permit persons to whom the Software is furnished to do so, subject to the
-following conditions:
+1. Scope (What This Repository Contains)
+   This repository publishes ONLY the lightweight client wrapper and usage
+   documentation (`SKILL.md`, `README.md`, `HOW_TO_USE.md`, and
+   `scripts/payskill_client.py`) for connecting AI agents to the hosted
+   "中文公文写作 Pro" cloud service. The source code is made publicly visible
+   strictly for security transparency, user inspection, and convenient installation.
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+2. Cloud Service & Pro Assets Excluded
+   All server-side writing rules, review heuristics, domain lexicons, GB/T 9704
+   templates, rendering pipelines, and hosted APIs remain proprietary closed-source
+   assets of the author and are NOT licensed under MIT or any open-source license.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
-INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
-PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT
-HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
-OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
-SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+3. Permitted Use
+   You may download, inspect, and install this client for personal or internal
+   organizational use to access the official "中文公文写作 Pro" cloud service in
+   accordance with its published terms and fair-use limits.
+
+4. Restrictions
+   Without prior written permission from the author, you may NOT:
+   - Redistribute, rebrand, or repackage this client as a competing or white-label
+     commercial product;
+   - Bypass authentication, quota enforcement, rate limits, or security controls;
+   - Use automated scripts to probe, scrape, or extract server-side rules or assets.
+
+5. Open-Source MIT Edition
+   If you need a fully open-source, locally runnable version under the MIT License,
+   please use the author's open-source repository:
+   https://github.com/gongyu0918-debug/chinese-official-writing-skill
+
+6. Disclaimer
+   THE CLIENT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND.
+   Users remain solely responsible for reviewing factual accuracy, authority
+   boundaries, compliance, and confidentiality before formal document issuance.
