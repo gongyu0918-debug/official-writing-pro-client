@@ -8,7 +8,7 @@
 
 ## 快速安装客户端（零本地依赖 · 纯标准库）
 
-本仓库仅托管**开源透明的轻量客户端壳**（4 个文件、零第三方依赖）；公文规则、双轮审校与国标排版均在云端运行并自动热更新，**稿件产出不消耗本地大模型 Token**。
+本仓库仅托管**源码公开可审计的轻量客户端接入壳**（4 个文件、零第三方依赖，采用专有客户端协议 [LICENSE](LICENSE)，**非 MIT 开源协议**）；核心公文规则、双轮审校与国标排版均在云端闭源运行并自动热更新，**稿件产出不消耗本地大模型 Token**。如需完全 MIT 开源可本地运行版本，请移步 [chinese-official-writing-skill](https://github.com/gongyu0918-debug/chinese-official-writing-skill)。
 
 - **方式一：SkillHub 商店一键安装**：前往 [SkillHub · 中文公文写作Pro](https://skillhub.cn/skills/user_f3d82da7/official-writing-pro)
 - **方式二：GitHub 直接下载安装**：前往本仓库 [Releases](https://github.com/gongyu0918-debug/official-writing-pro-client/releases/latest) 下载 `official-writing-pro-payskill-v1.0.6.zip`，解压后将文件夹放入你的 Agent `skills/` 目录（支持 Claude Code、Codex、Cursor、OpenClaw 等主流宿主）即可直接用自然语言调用。
