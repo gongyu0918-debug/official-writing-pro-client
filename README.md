@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://github.com/gongyu0918-debug/official-writing-pro-client/releases/download/v1.0.6/hero-banner-pro.png" alt="中文公文写作 Pro — 纯云端国标公文写作与排版" width="100%" />
+  <img src="https://github.com/gongyu0918-debug/official-writing-pro-client/releases/download/v1.0.6/afdian-cover-16x9.png" alt="中文公文写作 Pro — 纯云端国标公文写作与排版" width="100%" />
 </p>
 
 <h1 align="center">中文公文写作 Pro（纯云端版）</h1>
