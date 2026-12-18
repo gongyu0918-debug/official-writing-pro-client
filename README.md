@@ -7,7 +7,7 @@
 <p align="center">
   <a href="https://github.com/gongyu0918-debug/official-writing-pro-client/releases/tag/v1.0.6"><img src="https://img.shields.io/badge/client-v1.0.6-2563eb" alt="Client Version" /></a>
   <a href="https://skillhub.cn/skills/user_f3d82da7/official-writing-pro"><img src="https://img.shields.io/badge/SkillHub-已上架-16a34a" alt="SkillHub" /></a>
-  <a href="https://afdian.com/a/gongwenpro"><img src="https://img.shields.io/badge/爱发电-赞助赠月卡-9333ea" alt="爱发电" /></a>
+  <a href="https://afdian.com/a/gongwenpro"><img src="https://img.shields.io/badge/爱发电-认证中-f59e0b" alt="爱发电（认证中）" /></a>
   <img src="https://img.shields.io/badge/排版标准-GB%2FT%209704%2012套模板-dc2626" alt="GB/T 9704" />
   <img src="https://img.shields.io/badge/本地Token消耗-0-0f172a" alt="Zero Local Token" />
 </p>
@@ -101,12 +101,12 @@
 | 方案 | 费用 | 权益说明 | 适用人群 |
 | --- | :---: | --- | --- |
 | **新设备首单体验** | **¥0** | 免费体验 1 次完整云端写审或国标排版导出 | 首次验货试成色 |
-| **按次单篇办结** | **¥1.99**（写审）<br/>**¥0.99**（洗版） | 单篇写审 24 小时内附赠 **3 次同稿精修/红笔审校 + 5 次换模板改文号重导**；单篇洗版 2 小时内附赠 **2 次同文件调参重洗** | 偶尔应急办 1 篇急件（SkillHub 对话内支付宝扫码） |
+| **按次单篇办结** | **¥1.99**（写审）<br/>**¥0.99**（洗版） | 单篇写审 24 小时内附赠 **3 次同稿精修/红笔审校 + 5 次换模板改文号重导**；单篇洗版 2 小时内附赠 **2 次同文件调参重洗** | 偶尔应急办 1 篇急件（通过 `alipay-bot` 完成支付宝付款） |
 | **30 天通用月卡（推荐）** | **¥9.90** | **60 次**通用额度（折合 ¥0.165/次），限绑 **3 台设备**；有效期内静默调用免反复扫码，未到期续购次数自动叠加（各笔独立按 30 天算有效期、优先消耗先到期批次） | 常写公文与材料的文字工作者 |
 | **WorkBuddy 商店上架版** | **¥6**<br/>（推广期一次性买断） | 一次性买断长期使用；由 WorkBuddy 商店自助托管运行，**非零 Token 消耗，仍会消耗你的模型额度** | WorkBuddy 平台用户 |
 
-- **SkillHub 宿主内直付**：对话内直接说 *“开通公文写作 Pro 月卡”* 或 *“这篇按次付款”* 即可自动完成支付宝 402 结算。
-- **非 SkillHub 宿主（爱发电赞助获赠月卡激活码）**：前往 [爱发电 · 电纸蝴蝶主页](https://afdian.com/a/gongwenpro) 赞助研发即可获赠 `OWP-...` 通用月卡激活码，对 AI 说 *“帮我激活公文写作 Pro 激活码 OWP-...”* 即可绑定使用（最多 3 台电脑通用）。
+- **当前付款方式（`alipay-bot` 支付宝官方 AI 支付）**：目前按次付款与开通 30 天月卡均使用支付宝官方 **`alipay-bot`**（配合支付宝 `alipay-payment-skill` / HTTP 402 协议）完成付款。无论使用 SkillHub 还是 Claude Code / Codex / Cursor / OpenClaw / Antigravity 等宿主，本机安装并完成 `alipay-bot` 授权后，对话内直接说 *“开通公文写作 Pro 月卡”* 或 *“这篇按次付款”* 即可发起支付宝结算，确认完成后自动激活本地通行证。
+- **爱发电赞助渠道（正在认证中）**：[爱发电 · 电纸蝴蝶主页](https://afdian.com/a/gongwenpro) **目前正在认证中**，暂未开放赞助。认证通过后，不便配置 `alipay-bot` 的用户亦可通过爱发电赞助获赠 `OWP-...` 通用月卡激活码，届时对 AI 说 *“帮我激活公文写作 Pro 激活码 OWP-...”* 即可绑定使用（最多 3 台电脑通用）。
 - **WorkBuddy 商店上架版（一次性买断，推广期 6 元）**：前往 [WorkBuddy 商店 · 中文公文写作专业版](https://www.workbuddy.cn/share/asset?shareCode=P6htOumPguAcTUxFBkHF0y&sig=pHEnXmXt4NYWHRgR) 购买安装；需注意该版本由 WorkBuddy 商店自助托管运行，**不是零 Token 消耗，仍会消耗你自身的模型额度**。
 
 ---
