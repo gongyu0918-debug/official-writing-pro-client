@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """
-Transparent zero-dependency SkillHub PaySkill client for Chinese Official Writing Pro (v1.0.6).
+Transparent zero-dependency SkillHub PaySkill client for Chinese Official Writing Pro (v1.0.7).
 Uses Python 3 standard library only.
 Supports:
-  1. Primary channel: SkillHub Alipay A2M HTTP 402 Monthly Cloud Pass & Per-Document Checkout
+  1. Primary channel: SkillHub Alipay A2M HTTP 402 Monthly Pass & Per-Document Checkout
      with bounded per-document follow-up revision/re-render/re-format windows (SPEC-003).
   2. Free first trial per device (trial).
   3. Multi-device activation code binding, code display/reissue & self-service unbind.
@@ -31,7 +31,7 @@ import uuid
 from pathlib import Path
 from typing import Any
 
-CLIENT_VERSION = "1.0.6"
+CLIENT_VERSION = "1.0.7"
 USER_AGENT = f"owp-payskill-client/{CLIENT_VERSION}"
 DEFAULT_BASE_URL = os.environ.get(
     "OWP_CLOUD_BASE_URL", "https://format.publishguard.com/payskill"
@@ -635,7 +635,7 @@ def _http_multipart(
             body = {"ok": False, "code": f"HTTP_{err.code}", "detail": raw[:400] or f"HTTP {err.code}"}
         return err.code, body, {k.lower(): v for k, v in err.headers.items()}
     except (TimeoutError, socket.timeout):
-        return 504, {"ok": False, "code": "REQUEST_TIMEOUT", "detail": "上传或等待洗版超时，请检查网络连接后重试。"}, {}
+        return 504, {"ok": False, "code": "REQUEST_TIMEOUT", "detail": "上传或等待重排超时，请检查网络连接后重试。"}, {}
     except urllib.error.URLError as err:
         reason = str(err.reason)
         out: dict[str, Any] = {"ok": False, "code": "NETWORK_ERROR", "detail": f"网络连接失败：{reason}"}
@@ -802,6 +802,20 @@ def _auth_headers(session: dict[str, Any], device_id: str) -> dict[str, str]:
 
 
 def _emit(code: int, payload: dict[str, Any]) -> int:
+    if isinstance(payload, dict) and not payload.get("compliance_notice"):
+        rr = payload.get("render_receipt")
+        res = payload.get("result")
+        notice = ""
+        if isinstance(rr, dict) and rr.get("compliance_notice"):
+            notice = str(rr["compliance_notice"]).strip()
+        elif isinstance(res, dict):
+            notice = str(
+                res.get("compliance_notice")
+                or (res.get("render_receipt") or {}).get("compliance_notice")
+                or ""
+            ).strip()
+        if notice:
+            payload = {**payload, "compliance_notice": notice}
     print(json.dumps(payload, ensure_ascii=False, indent=2))
     return 0 if 200 <= code < 300 else (2 if code == 402 else 1)
 
@@ -860,7 +874,7 @@ def _run_subprocess_utf8(cmd: list[str], *, timeout: int = 240) -> tuple[int, st
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description=f"中文公文写作 Pro（SkillHub PaySkill 云端直出客户端 v{CLIENT_VERSION}）")
+    parser = argparse.ArgumentParser(description=f"中文公文写作 Pro 辅助技能脚本（v{CLIENT_VERSION}）")
     parser.add_argument("--base-url", default=DEFAULT_BASE_URL, help="服务端接口基地址")
     sub = parser.add_subparsers(dest="cmd", required=True)
 
@@ -901,7 +915,7 @@ def main(argv: list[str] | None = None) -> int:
     p_orev.add_argument("--mode", default="red_pen")
     p_orev.add_argument("--public", action="store_true")
 
-    p_ofmt = sub.add_parser("pay-once-format", help="按次直付（0.99元单篇洗版）：首洗+2h内2次同文件调参重洗")
+    p_ofmt = sub.add_parser("pay-once-format", help="按次付费（0.99元单篇重排）：首排+2h内2次同文件调参重排")
     p_ofmt.add_argument("--accept-terms", action="store_true")
     p_ofmt.add_argument("--idempotency-key", default="")
     p_ofmt.add_argument("--force-new", action="store_true")
@@ -927,7 +941,7 @@ def main(argv: list[str] | None = None) -> int:
     p_pay.add_argument("--accept-terms", action="store_true", help="确认用户已同意本次付款")
     p_pay.add_argument("--task-id", default="", help="指定待付订单 task_id（缺省取最近一笔）")
     p_pay.add_argument("--session-id", default="", help="宿主当前会话 ID（缺省时读取 AIPAY_SESSION_ID）")
-    p_pay.add_argument("--intent-summary", default="原始请求：支付中文公文写作Pro云端服务")
+    p_pay.add_argument("--intent-summary", default="原始请求：开通中文公文写作Pro扩展技能")
     p_pay.add_argument("--out-dir", default=".", help="若当场扣款成功，成品本地保存目录")
 
     p_query = sub.add_parser("buy-query", help="调用官方 alipay-bot 402-query-payment-status 查询支付状态并自动激活或下载成品")
@@ -968,13 +982,13 @@ def main(argv: list[str] | None = None) -> int:
 
     p_fren = sub.add_parser("re-render", help="使用单篇办结重排窗口更换模板、文号或版头参数重导 Word/PDF（免二次付款）")
     p_fren.add_argument("--task-id", default="", help="可选指定首单 parent_task_id（缺省取最近一篇）")
-    p_fren.add_argument("--file", default="", help="可选更新后正文文件（缺省直接复用云端最新一版定稿）")
+    p_fren.add_argument("--file", default="", help="可选更新后正文文件（缺省直接复用云端最新一版参考稿）")
     p_fren.add_argument("--genre", default="")
     p_fren.add_argument("--no-pdf", action="store_true")
     _add_docx_option_args(p_fren)
     p_fren.add_argument("--out-dir", default=".")
 
-    p_ffmt = sub.add_parser("re-format", help="使用单篇洗版短期窗口调整参数重洗同一原稿（免重传、免二次付款）")
+    p_ffmt = sub.add_parser("re-format", help="使用单篇重排短期窗口调整参数重排同一原稿（免重传、免二次付款）")
     p_ffmt.add_argument("--task-id", default="", help="可选指定首单 parent_task_id（缺省取最近一篇）")
     p_ffmt.add_argument("--mode", default="format", choices=["format", "redhead", "paper"])
     p_ffmt.add_argument("--genre", default="请示")
@@ -992,7 +1006,7 @@ def main(argv: list[str] | None = None) -> int:
     p_unbind = sub.add_parser("unbind", help="自助解绑旧设备")
     p_unbind.add_argument("--device-id", required=True)
 
-    p_draft = sub.add_parser("draft", help="云端 Pro 2-Pass 起草/改稿，同步交付国标 Word 与真字体 PDF")
+    p_draft = sub.add_parser("draft", help="辅助起草/改稿，同步生成可编辑 Word 参考稿与排版预览 PDF")
     p_draft.add_argument("--instruction", required=True)
     p_draft.add_argument("--materials", default="")
     p_draft.add_argument("--materials-file", default="")
@@ -1013,7 +1027,7 @@ def main(argv: list[str] | None = None) -> int:
     p_rev.add_argument("--public", action="store_true")
     p_rev.add_argument("--extra-json", default="", help="前向兼容云端扩展参数 JSON 字符串")
 
-    p_fmt = sub.add_parser("format", help="既有乱格式 Word/TXT/PDF 上传云端洗版、套红与真字体渲染")
+    p_fmt = sub.add_parser("format", help="既有乱格式 Word/TXT/PDF 重新排版与批注参考")
     p_fmt.add_argument("--file", required=True)
     p_fmt.add_argument("--mode", default="format", help="默认 format / redhead / paper")
     p_fmt.add_argument("--genre", default="请示")
@@ -1025,7 +1039,7 @@ def main(argv: list[str] | None = None) -> int:
     p_fmt.add_argument("--extra-json", default="", help="前向兼容云端扩展表单字段 JSON")
     p_fmt.add_argument("--out-dir", default=".")
 
-    p_ren = sub.add_parser("render-docx", help="已有纯文本定稿直出云端国标 Word + 真字体 PDF")
+    p_ren = sub.add_parser("render-docx", help="纯文本参考稿套版输出 Word 参考稿与排版预览 PDF")
     p_ren.add_argument("--file", required=True)
     p_ren.add_argument("--genre", default="请示")
     _add_docx_option_args(p_ren)
@@ -1494,7 +1508,7 @@ def main(argv: list[str] | None = None) -> int:
             if not raw_pn:
                 return _emit(400, {"ok": False, "detail": "待支付订单缺少 Payment-Needed 账单，请重新建单。"})
             _save_text_private(pn_file, raw_pn)
-        intent_summary = args.intent_summary.strip() or "原始请求：支付中文公文写作Pro云端服务"
+        intent_summary = args.intent_summary.strip() or "原始请求：支付中文公文写作Pro辅助技能"
         if not intent_summary.startswith("原始请求："):
             intent_summary = f"原始请求：{intent_summary}"
         rc, stdout_text, stderr_text, timed_out = _run_subprocess_utf8(
