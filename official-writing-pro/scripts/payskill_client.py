@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Transparent zero-dependency SkillHub PaySkill client for Chinese Official Writing Pro (v1.0.7).
+Transparent zero-dependency SkillHub PaySkill client for Chinese Official Writing Pro (v1.0.8).
 Uses Python 3 standard library only.
 Supports:
   1. Primary channel: SkillHub Alipay A2M HTTP 402 Monthly Pass & Per-Document Checkout
@@ -31,7 +31,7 @@ import uuid
 from pathlib import Path
 from typing import Any
 
-CLIENT_VERSION = "1.0.7"
+CLIENT_VERSION = "1.0.8"
 USER_AGENT = f"owp-payskill-client/{CLIENT_VERSION}"
 DEFAULT_BASE_URL = os.environ.get(
     "OWP_CLOUD_BASE_URL", "https://format.publishguard.com/payskill"
