@@ -1,11 +1,11 @@
 <p align="center">
-  <img src="https://github.com/gongyu0918-debug/official-writing-pro-client/releases/download/v1.0.7/afdian-cover-16x9.png" alt="中文公文写作 Pro 辅助技能" width="100%" />
+  <img src="https://github.com/gongyu0918-debug/official-writing-pro-client/releases/download/v1.0.8/afdian-cover-16x9.png" alt="中文公文写作 Pro 辅助技能" width="100%" />
 </p>
 
 <h1 align="center">中文公文写作 Pro（Skill 扩展版）</h1>
 
 <p align="center">
-  <a href="https://github.com/gongyu0918-debug/official-writing-pro-client/releases/tag/v1.0.7"><img src="https://img.shields.io/badge/版本-v1.0.7-2563eb" alt="Version" /></a>
+  <a href="https://github.com/gongyu0918-debug/official-writing-pro-client/releases/tag/v1.0.8"><img src="https://img.shields.io/badge/版本-v1.0.8-2563eb" alt="Version" /></a>
   <a href="https://skillhub.cn/skills/user_f3d82da7/official-writing-pro"><img src="https://img.shields.io/badge/SkillHub-国内直连安装-16a34a" alt="SkillHub" /></a>
   <a href="https://afdian.com/a/dianzhihudie"><img src="https://img.shields.io/badge/爱发电-电纸蝴蝶-946ce6" alt="爱发电" /></a>
 </p>
@@ -21,15 +21,15 @@
 
 **开源免费版 vs Pro 版首页模拟对比**——版头比例、字体效果、行距与整体版式质感一目了然：
 
-![开源免费版与 Pro 版首页模拟对比](https://github.com/gongyu0918-debug/official-writing-pro-client/releases/download/v1.0.7/demo-free-vs-pro-page1-compare.png)
+![开源免费版与 Pro 版首页模拟对比](https://github.com/gongyu0918-debug/official-writing-pro-client/releases/download/v1.0.8/demo-free-vs-pro-page1-compare.png)
 
 **多红头、签报单与复杂宽表模拟演示**：
 
-![常见公文版式模拟演示](https://github.com/gongyu0918-debug/official-writing-pro-client/releases/download/v1.0.7/demo-pro-capabilities-showcase.png)
+![常见公文版式模拟演示](https://github.com/gongyu0918-debug/official-writing-pro-client/releases/download/v1.0.8/demo-pro-capabilities-showcase.png)
 
 **双页红头请示模拟演示**——输出可编辑 Word 参考草稿与排版效果预览 PDF，方便内部校对修改：
 
-![双页红头请示模拟演示](https://github.com/gongyu0918-debug/official-writing-pro-client/releases/download/v1.0.7/demo-gbt9704-qingshi-pro-calibrated.png)
+![双页红头请示模拟演示](https://github.com/gongyu0918-debug/official-writing-pro-client/releases/download/v1.0.8/demo-gbt9704-qingshi-pro-calibrated.png)
 
 ## Pro 专属四大核心引擎
 
