@@ -7,7 +7,7 @@
 <p align="center">
   <a href="https://github.com/gongyu0918-debug/official-writing-pro-client/releases/tag/v1.0.6"><img src="https://img.shields.io/badge/client-v1.0.6-2563eb" alt="Client Version" /></a>
   <a href="https://skillhub.cn/skills/user_f3d82da7/official-writing-pro"><img src="https://img.shields.io/badge/SkillHub-已上架-16a34a" alt="SkillHub" /></a>
-  <a href="https://afdian.com/a/gongwenpro"><img src="https://img.shields.io/badge/爱发电-赞助支持开源-946ce6" alt="爱发电 · 赞助支持开源" /></a>
+  <a href="https://afdian.com/a/dianzhihudie"><img src="https://img.shields.io/badge/爱发电-赞助支持开源-946ce6" alt="爱发电 · 赞助支持开源" /></a>
   <img src="https://img.shields.io/badge/排版标准-GB%2FT%209704%2012套模板-dc2626" alt="GB/T 9704" />
   <img src="https://img.shields.io/badge/本地Token消耗-0-0f172a" alt="Zero Local Token" />
 </p>
@@ -112,7 +112,7 @@
 
 ## 赞助开源创作（爱发电）
 
-《中文公文写作》开源项目长期持续免费维护。如果你认可这个项目、愿意支持作者继续投入规则打磨与开源更新，欢迎前往 [爱发电 · 电纸蝴蝶主页](https://afdian.com/a/gongwenpro)（或在爱发电站内搜索昵称 **`电纸蝴蝶`**）进行赞助。
+《中文公文写作》开源项目长期持续免费维护。如果你认可这个项目、愿意支持作者继续投入规则打磨与开源更新，欢迎前往 [爱发电 · 电纸蝴蝶主页](https://afdian.com/a/dianzhihudie)（或在爱发电站内搜索昵称 **`电纸蝴蝶`**）进行赞助。
 
 - **赞助答谢**：爱发电赞助属于对开源创作的自愿支持，并非商品购买；作为作者的心意答谢，选择 9.90 元赞助方案的朋友，系统将通过爱发电私信**自动赠送一枚** `OWP-...` Pro 云端月卡激活码（30 天 / 60 次通用额度，限绑 3 台电脑，未激活前不开始计时；再次赞助获赠的新码可自动叠加次数）。
 - **获赠激活码使用方法**：装好客户端后，直接对 AI 说 *“帮我激活公文写作 Pro 激活码 OWP-...”* 即可使用。
