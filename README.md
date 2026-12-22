@@ -17,7 +17,7 @@
 
 ## 模拟效果对比
 
-以下展示图均为**虚构单位的模拟演示效果，仅用于展示排版能力，非真实机关或单位发文**。
+以下展示图均采用虚构单位模拟演示，呈现实际排版效果。
 
 **开源免费版 vs Pro 版首页模拟对比**——版头比例、字体效果、行距与整体版式质感一目了然：
 
@@ -71,7 +71,6 @@
 
 ## 使用说明
 
-- 本 Skill 仅作为 AI 助手的写作与版式参考辅助工具，所有生成的文本、Word、PDF 及页面展示图均为模拟参考草稿与版式效果预览，不代表任何机关或单位的正式发文，不生成印章；正式使用前请自行核实内容并按本单位程序履行审核签发。
-- **涉密文件及未经脱敏的内部敏感材料严禁上传远程处理**，涉密与高敏场景请改用本地运行的开源免费版 [chinese-official-writing-skill](https://github.com/gongyu0918-debug/chinese-official-writing-skill)。
-- 本工具仅限合法的日常办公写作与排版参考使用，切勿用于任何违法用途。
+- 生成的文本、Word 与 PDF 均由 AI 辅助产出，供日常写作与版式参考；正式使用前请自行核实内容，并按本单位流程审核签发。
+- 涉密或未脱敏的内部材料请使用本地运行的开源免费版 [chinese-official-writing-skill](https://github.com/gongyu0918-debug/chinese-official-writing-skill)，避免上传至远程环境。
 - 反馈与许可：[SkillHub 评论区](https://skillhub.cn/skills/user_f3d82da7/official-writing-pro) · [GitHub Issues](https://github.com/gongyu0918-debug/official-writing-pro-client/issues) · [LICENSE](LICENSE)
