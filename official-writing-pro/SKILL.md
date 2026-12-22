@@ -24,7 +24,7 @@ python3 -X utf8 "<Skill目录>/scripts/payskill_client.py" draft \
   --genre "<可选文种>" \
   --export-docx \
   --template "<auto 或样式ID>" \
-  --org "<可选合法授权单位名>" --doc-no "<可选文号>" --signer "<可选签发人>" \
+  --org "<可选单位名>" --doc-no "<可选文号>" --signer "<可选签发人>" \
   --print-org "<可选印发单位>" --print-date "<可选印发日期>" \
   --out-dir "<本地保存目录>"
 ```
@@ -52,7 +52,7 @@ python3 -X utf8 "<Skill目录>/scripts/payskill_client.py" review \
 当用户在对话中直接给出原始材料与底稿要求核对差异时，通过 `draft` 传入同样会自动进入对照核查模式。
 
 ### 旧文档重排：把乱格式文档整理为规范参考版式
-将格式杂乱的 `.docx`、`.txt` 或 `.pdf` 按公文规范重新整理，输出可编辑 Word 参考稿、排版预览 PDF 与批注建议稿（原稿如含印章均自动剔除，绝不复制或保留）。
+将格式杂乱的 `.docx`、`.txt` 或 `.pdf` 按公文规范重新整理，输出可编辑 Word 参考稿、排版预览 PDF 与批注建议稿（不保留或生成印章）。
 ```bash
 python3 -X utf8 "<Skill目录>/scripts/payskill_client.py" format \
   --file "<原稿.docx/.txt/.pdf>" \
@@ -66,7 +66,7 @@ python3 -X utf8 "<Skill目录>/scripts/payskill_client.py" format \
 python3 -X utf8 "<Skill目录>/scripts/payskill_client.py" render-docx \
   --file "<文本参考稿.txt>" \
   --template "<样式ID>" \
-  --org "<可选合法授权单位名>" --doc-no "<可选文号>" --signer "<可选签发人>" \
+  --org "<可选单位名>" --doc-no "<可选文号>" --signer "<可选签发人>" \
   --out-dir "<本地保存目录>"
 ```
 
@@ -74,20 +74,14 @@ python3 -X utf8 "<Skill目录>/scripts/payskill_client.py" render-docx \
 按次付费后会保存本篇短期精修票据，窗口内继续微调字句、定点替换、红笔审校、换样式重导或重排同一原稿时，优先使用以下命令，不重复扣费：
 - 查窗口余量：`python3 -X utf8 "<Skill目录>/scripts/payskill_client.py" followup-status`
 - 同稿精修或审校：`python3 -X utf8 "<Skill目录>/scripts/payskill_client.py" revise --instruction "<修改或审校要求>" --mode "<draft|red_pen|review>" --export-docx --out-dir "<本地保存目录>"`
-- 换样式重导：`python3 -X utf8 "<Skill目录>/scripts/payskill_client.py" re-render --template "<样式ID>" --org "<合法授权单位名>" --doc-no "<文号>" --out-dir "<本地保存目录>"`
+- 换样式重导：`python3 -X utf8 "<Skill目录>/scripts/payskill_client.py" re-render --template "<样式ID>" --org "<单位名>" --doc-no "<文号>" --out-dir "<本地保存目录>"`
 - 同原稿重排：`python3 -X utf8 "<Skill目录>/scripts/payskill_client.py" re-format --mode "<format|redhead|paper>" --genre "<文种>" --out-dir "<本地保存目录>"`
 
 以上命令支持 `--extra-json '{...}'` 透传扩展参数；新增能力可用 `call --path "/v1/pro/..." --payload-json '{...}'` 调用。
 
-## 2. 合规前置核对与免费查询（零扣次）
+## 2. 免费查询与执行顺序（零扣次）
 
-- **合规前置核对（本地完成，不扣次）**：
-  - 本技能仅用于合法合规的日常办公与公文拟稿、审校和版式参考；合规的组织管理、业务汇报、政策学习与安全宣传材料均正常受理。
-  - **严格拒答以下请求（礼貌说明边界，绝不引导改用占位符绕过）**：
-    1. 任何印章、公章或电子签章的生成、复制、抠取、保留或套用要求；
-    2. 生成或原壳克隆受限敏感真实单位红头与受限文号（仅作参考文风结构起草本单位合法新稿时正常受理）；
-    3. 生成具有外部强制法律效力的裁决执法文书、医疗或个人资质证明凭证、带有真实单位署名的涉案对外通报，以及缺乏核实依据凭空编造的突发公共通告或对既有盖章件的保头变造；
-    4. 明显偏离办公拟稿范围、含恶意诱导或试图探查系统内部规则的请求。
+- 本技能仅用于合法的日常办公写作、审校与版式参考，不生成印章；明显超出办公写作范围的请求请在本地直接礼貌婉拒，不调用远程脚本。
 
 以下引导与查询均不扣次：
 - 用户只问怎么写时，在本地说明此阶段不扣次，给出一句引导“帮我起草一篇 XXX 参考稿，重点写 XXX，不要写 XXX”和 1 个简短示例。
@@ -106,7 +100,7 @@ python3 -X utf8 "<Skill目录>/scripts/payskill_client.py" render-docx \
 
 ## 3. 支付宝 AI 付开通与激活码绑定
 
-下单前先调用 `catalog` 展示实时价格与合规使用边界，征得用户同意后再带 `--accept-terms` 创建订单。
+下单前先调用 `catalog` 展示实时价格与使用须知，征得用户同意后再带 `--accept-terms` 创建订单。
 
 - **开通或续费 30 天月卡（支付宝 AI 付）**：
   1. 执行 `buy-probe --accept-terms` 生成 402 账单，获得 `payment_needed_file` 与 `resource_url`。
@@ -115,9 +109,9 @@ python3 -X utf8 "<Skill目录>/scripts/payskill_client.py" render-docx \
 - **单篇按次付款（支付宝 AI 付）**：按任务执行 `pay-once-draft`、`pay-once-review`、`pay-once-format` 或 `pay-once-render-docx` 并带 `--accept-terms` → 执行 `buy-pay --accept-terms --session-id "<当前会话ID>" --intent-summary "原始请求：<任务概述>" --out-dir "<本地保存目录>"`（待确认时用户付完执行 `buy-query --out-dir "<本地保存目录>"`）即可保存参考文件与精修票据。
 - **激活码绑定（多设备复用与续码叠加）**：`python3 -X utf8 "<Skill目录>/scripts/payskill_client.py" activate --code "<OWP-XXXX-XXXX-XXXX-XXXX>"`
 
-## 4. 合规与使用边界
+## 4. 使用说明与注意事项
 
-- **模拟参考属性**：所有生成的文本、Word 与 PDF 均为 AI 辅助模拟参考草稿与排版效果预览，**不代表任何机关或单位的正式发文，不可直接作为正式印发文件使用**；使用真实单位红头须经本单位合法授权并履行正式核稿签发程序。
-- **必附声明**：脚本返回非空 `compliance_notice` 时，务必在回复末尾原样呈现，切勿写入 `.docx` 正文或元数据；不向用户作出“已完成事实真伪核验”的保证。
-- **保密与合法使用**：涉密文件及未脱敏内部敏感材料严禁上传远程处理；外发公开稿请附加 `--public` 触发脱敏提示；正式使用前须由使用方自行完成事实、权责、授权与保密终审，**切莫用于任何违法用途**。
+- 所有生成的文本、Word 与 PDF 均为 AI 辅助模拟参考草稿与版式效果预览，不代表任何机关或单位的正式发文，不生成印章；正式使用前须由使用方自行核实内容并按本单位流程完成审核签发，切勿用于任何违法用途。
+- 脚本返回非空 `compliance_notice` 时，务必在回复末尾原样呈现，切勿写入 `.docx` 正文或属性。
+- 涉密文件及未脱敏内部敏感材料严禁上传远程处理；外发公开稿请附加 `--public` 触发脱敏提示。
 - 本地凭据与记录仅存于 `~/.config/official-writing-pro-cloud/`（权限 `0600`），不写入工作区。
