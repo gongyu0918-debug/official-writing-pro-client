@@ -1,7 +1,7 @@
 ---
 name: official-writing-pro
 slug: official-writing-pro
-version: 1.0.7
+version: 1.0.8
 displayName: 中文公文写作Pro
 summary: 面向 AI 助手的中文公文写作与版式辅助技能，内置公文规则引擎、云端精排引擎、红头与宽表引擎和红笔精校引擎，辅助生成可编辑 Word 参考草稿与排版效果预览 PDF。
 description: 面向 AI 助手的中文公文写作、改稿、审校与版式整理辅助技能，搭载公文规则引擎、云端精排引擎、红头与宽表引擎和红笔精校引擎，电脑免装字体，辅助生成可编辑 Word 参考草稿与排版效果预览 PDF，覆盖请示、报告、通知、通报、批复、函、纪要、方案、制度、总结、讲话和新闻稿等常见办公材料。
@@ -110,8 +110,8 @@ python3 -X utf8 "<Skill目录>/scripts/payskill_client.py" render-docx \
 
 - **开通或续费 30 天月卡（支付宝 AI 付）**：
   1. 执行 `buy-probe --accept-terms` 生成 402 账单，获得 `payment_needed_file` 与 `resource_url`。
-  2. 执行 `buy-pay --accept-terms --session-id "<当前会话ID>" --intent-summary "原始请求：开通中文公文写作Pro月卡"`（或交由宿主支付宝 AI 付能力执行 `alipay-bot 402-buyer-pay`）。若返回确认链接或二维码，原样展示给用户。
-  3. 用户确认后执行 `buy-query` 自动查询并完成绑定（或传 `buy-complete --delivery-json '<JSON>'`）。
+  2. 执行 `buy-pay --accept-terms --session-id "<当前会话ID>" --intent-summary "原始请求：开通中文公文写作Pro月卡"`（或直接交由宿主 `alipay-payment-skill` 对该 `payment_needed_file` 与 `resource_url` 执行 `alipay-bot 402-buyer-pay`）。若返回确认链接或二维码，原样展示给用户。
+  3. 用户确认后执行 `buy-query` 自动查询并完成绑定（若由宿主直接执行 `alipay-bot 402-query-payment-status` 拿到了 200 交付 JSON，可传给 `buy-complete --delivery-json '<JSON>'`）。
 - **单篇按次付款（支付宝 AI 付）**：按任务执行 `pay-once-draft`、`pay-once-review`、`pay-once-format` 或 `pay-once-render-docx` 并带 `--accept-terms` → 执行 `buy-pay --accept-terms --session-id "<当前会话ID>" --intent-summary "原始请求：<任务概述>" --out-dir "<本地保存目录>"`（待确认时用户付完执行 `buy-query --out-dir "<本地保存目录>"`）即可保存参考文件与精修票据。
 - **激活码绑定（多设备复用与续码叠加）**：`python3 -X utf8 "<Skill目录>/scripts/payskill_client.py" activate --code "<OWP-XXXX-XXXX-XXXX-XXXX>"`
 
