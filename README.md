@@ -69,9 +69,9 @@
 
 如果开源免费版《中文公文写作》帮到了你，欢迎在 [爱发电](https://afdian.com/a/dianzhihudie) 赞助支持作者持续维护。
 
-## 合规与使用边界
+## 使用说明
 
-- **模拟参考属性**：本 Skill 仅作为 AI 助手的写作与排版辅助技能使用，所有生成文本、Word 与 PDF 均为模拟参考草稿与版式预览，**不代表任何机关或单位的正式发文，不可直接作为正式印发文件使用**；使用真实单位红头须经本单位合法授权并履行正式核稿签发程序。
-- **合规阻断范围**：本技能**永不生成、不复制、不保留任何印章**；不支持生成或克隆部分受限真实单位红头与文号，也不支持生成具有强制法律效力的外部文书、个人医疗/资质证明或缺乏核实依据的真实单位对外突发通告。
-- **保密与责任边界**：**涉密文件及未经脱敏的内部敏感材料严禁使用远程排版能力**，请改用本地运行的开源免费版 [chinese-official-writing-skill](https://github.com/gongyu0918-debug/chinese-official-writing-skill)；本技能不替代人工事实核验与合规审查，正式使用前请务必由使用方自行完成事实、权责、审批与保密终审，**切莫用于任何违法用途**。
+- 本 Skill 仅作为 AI 助手的写作与版式参考辅助工具，所有生成的文本、Word、PDF 及页面展示图均为模拟参考草稿与版式效果预览，不代表任何机关或单位的正式发文，不生成印章；正式使用前请自行核实内容并按本单位程序履行审核签发。
+- **涉密文件及未经脱敏的内部敏感材料严禁上传远程处理**，涉密与高敏场景请改用本地运行的开源免费版 [chinese-official-writing-skill](https://github.com/gongyu0918-debug/chinese-official-writing-skill)。
+- 本工具仅限合法的日常办公写作与排版参考使用，切勿用于任何违法用途。
 - 反馈与许可：[SkillHub 评论区](https://skillhub.cn/skills/user_f3d82da7/official-writing-pro) · [GitHub Issues](https://github.com/gongyu0918-debug/official-writing-pro-client/issues) · [LICENSE](LICENSE)
