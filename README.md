@@ -5,7 +5,7 @@
 <h1 align="center">中文公文写作 Pro（Skill 扩展版）</h1>
 
 <p align="center">
-  <a href="https://github.com/gongyu0918-debug/official-writing-pro-client/releases/tag/v1.0.6"><img src="https://img.shields.io/badge/版本-v1.0.6-2563eb" alt="Version" /></a>
+  <a href="https://github.com/gongyu0918-debug/official-writing-pro-client/releases/tag/v1.0.7"><img src="https://img.shields.io/badge/版本-v1.0.7-2563eb" alt="Version" /></a>
   <a href="https://skillhub.cn/skills/user_f3d82da7/official-writing-pro"><img src="https://img.shields.io/badge/SkillHub-国内直连安装-16a34a" alt="SkillHub" /></a>
   <a href="https://afdian.com/a/dianzhihudie"><img src="https://img.shields.io/badge/爱发电-电纸蝴蝶-946ce6" alt="爱发电" /></a>
 </p>
