@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Transparent zero-dependency SkillHub PaySkill client for Chinese Official Writing Pro (v1.0.8).
+Transparent zero-dependency SkillHub PaySkill client for Chinese Official Writing Pro (v1.0.9).
 Uses Python 3 standard library only.
 Supports:
   1. Primary channel: SkillHub Alipay A2M HTTP 402 Monthly Pass & Per-Document Checkout
@@ -31,7 +31,7 @@ import uuid
 from pathlib import Path
 from typing import Any
 
-CLIENT_VERSION = "1.0.8"
+CLIENT_VERSION = "1.0.9"
 USER_AGENT = f"owp-payskill-client/{CLIENT_VERSION}"
 DEFAULT_BASE_URL = os.environ.get(
     "OWP_CLOUD_BASE_URL", "https://format.publishguard.com/payskill"
@@ -885,13 +885,14 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("show-code", help="零扣次查看本机已保存的多设备激活码（OWP-...）")
     sub.add_parser("reissue-code", help="已鉴权主设备重新签发多设备绑定激活码（零扣次）")
 
-    p_probe = sub.add_parser("buy-probe", help="创建 SkillHub A2M 402 月卡通行证订单（9.90元/30天含60次）并获取账单")
+    p_probe = sub.add_parser("buy-probe", help="创建 SkillHub A2M 402 通用次卡订单（pack_80: 9.90元90天80次 / pack_10: 1.99元7天10次 / pack_4: 0.99元3天4次）并获取账单")
+    p_probe.add_argument("--plan", default="pack_80", choices=["pack_80", "pack_10", "pack_4", "week_10", "week_4"], help="次卡档位：pack_80（9.90元90天80次，默认）/ pack_10（1.99元7天10次）/ pack_4（0.99元3天4次）")
     p_probe.add_argument("--accept-terms", action="store_true", help="确认用户已明确知晓价格并同意购买")
     p_probe.add_argument("--idempotency-key", default="", help="可选幂等键")
     p_probe.add_argument("--new-pass", action="store_true", help="强制签发独立新通行证，不续入当前本机通行证")
     p_probe.add_argument("--force-new", action="store_true", help="强制创建新账单，不复用未过期同类待付单")
 
-    p_odraft = sub.add_parser("pay-once-draft", help="按次直付（1.99元单篇办结包）：首稿+24h内3次精修审校+5次重排导出")
+    p_odraft = sub.add_parser("pay-once-draft", help="兼容按次付费（1.99元单篇写审）：首稿+24h内3次精修审校+5次重排导出")
     p_odraft.add_argument("--accept-terms", action="store_true")
     p_odraft.add_argument("--idempotency-key", default="")
     p_odraft.add_argument("--force-new", action="store_true")
@@ -904,7 +905,7 @@ def main(argv: list[str] | None = None) -> int:
     p_odraft.add_argument("--no-pdf", action="store_true")
     _add_docx_option_args(p_odraft)
 
-    p_orev = sub.add_parser("pay-once-review", help="按次直付（1.99元单篇办结包）：首审+24h内3次同稿改稿复审+5次套版导出")
+    p_orev = sub.add_parser("pay-once-review", help="兼容按次付费（1.99元单篇写审）：首审+24h内3次同稿改稿复审+5次套版导出")
     p_orev.add_argument("--accept-terms", action="store_true")
     p_orev.add_argument("--idempotency-key", default="")
     p_orev.add_argument("--force-new", action="store_true")
@@ -915,7 +916,7 @@ def main(argv: list[str] | None = None) -> int:
     p_orev.add_argument("--mode", default="red_pen")
     p_orev.add_argument("--public", action="store_true")
 
-    p_ofmt = sub.add_parser("pay-once-format", help="按次付费（0.99元单篇重排）：首排+2h内2次同文件调参重排")
+    p_ofmt = sub.add_parser("pay-once-format", help="兼容按次付费（0.99元单篇重排）：首排+2h内2次同文件调参重排")
     p_ofmt.add_argument("--accept-terms", action="store_true")
     p_ofmt.add_argument("--idempotency-key", default="")
     p_ofmt.add_argument("--force-new", action="store_true")
@@ -928,7 +929,7 @@ def main(argv: list[str] | None = None) -> int:
     p_ofmt.add_argument("--no-pdf", action="store_true")
     p_ofmt.add_argument("--no-annotations", action="store_true")
 
-    p_oren = sub.add_parser("pay-once-render-docx", help="按次直付（0.99元单篇套版）：首导+2h内5次换模板改参数重导")
+    p_oren = sub.add_parser("pay-once-render-docx", help="兼容按次付费（0.99元单篇套版）：首导+2h内5次换模板改参数重导")
     p_oren.add_argument("--accept-terms", action="store_true")
     p_oren.add_argument("--idempotency-key", default="")
     p_oren.add_argument("--force-new", action="store_true")
@@ -1334,12 +1335,13 @@ def main(argv: list[str] | None = None) -> int:
     if args.cmd == "buy-probe":
         if not args.accept_terms:
             return _emit(400, {"ok": False, "code": "CONSENT_REQUIRED", "detail": "请先向用户明示价格与须知并取得同意，再传 --accept-terms 创建 402 账单。"})
-        req_hash = hashlib.sha256(f"buy_pass|{device_id}|new={bool(args.new_pass)}".encode("utf-8")).hexdigest()[:24]
+        plan_id = str(getattr(args, "plan", "pack_80") or "pack_80").strip()
+        req_hash = hashlib.sha256(f"buy_pass|{plan_id}|{device_id}|new={bool(args.new_pass)}".encode("utf-8")).hexdigest()[:24]
         if not args.force_new and not args.idempotency_key.strip():
             reused = _find_reusable_pending_order(action="buy_pass", request_hash=req_hash)
             if reused is not None:
                 return _emit_reused_order(reused)
-        idem = args.idempotency_key.strip() or f"pass-{device_id}-{secrets.token_hex(6)}"
+        idem = args.idempotency_key.strip() or f"pass-{plan_id}-{device_id}-{secrets.token_hex(6)}"
         req_headers = {} if args.new_pass else _auth_headers(session, device_id)
         s_create, b_create, _ = _http_json(
             "POST",
@@ -1347,7 +1349,7 @@ def main(argv: list[str] | None = None) -> int:
             payload={
                 "action": "buy_pass",
                 "idempotency_key": idem,
-                "buy_pass": {"device_id": device_id, "device_label": device_label},
+                "buy_pass": {"device_id": device_id, "device_label": device_label, "plan_id": plan_id},
             },
             headers=req_headers,
             timeout=20.0,
@@ -1358,7 +1360,7 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.cmd == "pay-once-draft":
         if not args.accept_terms:
-            return _emit(400, {"ok": False, "code": "CONSENT_REQUIRED", "detail": "请先向用户明示单次价格（默认 1.99 元，含 24 小时 3 次同稿精修与 5 次重排导出）并取得同意，再传 --accept-terms。"})
+            return _emit(400, {"ok": False, "code": "CONSENT_REQUIRED", "detail": "请先向用户明示单次价格（默认 1.99 元，或改选更划算的 1.99 元 7天10次 / 9.90 元 90天80次季度包）并取得同意，再传 --accept-terms。"})
         materials = Path(args.materials_file).read_text(encoding="utf-8") if args.materials_file else args.materials
         draft_obj = {
             "instruction": args.instruction,
@@ -1388,7 +1390,7 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.cmd == "pay-once-review":
         if not args.accept_terms:
-            return _emit(400, {"ok": False, "code": "CONSENT_REQUIRED", "detail": "请先向用户明示单次价格（默认 1.99 元，含 24 小时 3 次同稿改稿复审与 5 次套版导出）并取得同意，再传 --accept-terms。"})
+            return _emit(400, {"ok": False, "code": "CONSENT_REQUIRED", "detail": "请先向用户明示单次价格（默认 1.99 元，或改选更划算的 1.99 元 7天10次 / 9.90 元 90天80次季度包）并取得同意，再传 --accept-terms。"})
         content = Path(args.file).read_text(encoding="utf-8") if args.file else args.content
         if not content.strip():
             return _emit(400, {"ok": False, "detail": "请通过 --file 或 --content 提供待审稿件。"})
@@ -1418,7 +1420,7 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.cmd == "pay-once-render-docx":
         if not args.accept_terms:
-            return _emit(400, {"ok": False, "code": "CONSENT_REQUIRED", "detail": "请先向用户明示单次套版价格（默认 0.99 元，含 2 小时 5 次换模板改参数重导）并取得同意，再传 --accept-terms。"})
+            return _emit(400, {"ok": False, "code": "CONSENT_REQUIRED", "detail": "请先向用户明示单次套版价格（默认 0.99 元，或改选更划算的 0.99 元 3天4次 / 9.90 元 90天80次季度包）并取得同意，再传 --accept-terms。"})
         file_path = Path(args.file)
         if not file_path.is_file():
             return _emit(400, {"ok": False, "detail": f"文件不存在：{file_path}"})
@@ -1448,7 +1450,7 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.cmd == "pay-once-format":
         if not args.accept_terms:
-            return _emit(400, {"ok": False, "code": "CONSENT_REQUIRED", "detail": "请先向用户明示单次价格（默认 0.99 元，含 2 小时 2 次调参重洗）并取得同意，再传 --accept-terms。"})
+            return _emit(400, {"ok": False, "code": "CONSENT_REQUIRED", "detail": "请先向用户明示单次重排价格（默认 0.99 元，或改选更划算的 0.99 元 3天4次 / 9.90 元 90天80次季度包）并取得同意，再传 --accept-terms。"})
         file_path = Path(args.file)
         if not file_path.is_file():
             return _emit(400, {"ok": False, "detail": f"文件不存在：{file_path}"})

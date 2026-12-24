@@ -1,69 +1,69 @@
 <p align="center">
-  <img src="https://github.com/gongyu0918-debug/official-writing-pro-client/releases/download/v1.0.8/afdian-cover-16x9.png" alt="中文公文写作 Pro 辅助技能" width="100%" />
+  <img src="https://github.com/gongyu0918-debug/official-writing-pro-client/releases/download/v1.0.9/afdian-cover-16x9.png" alt="中文公文写作 Pro" width="100%" />
 </p>
 
-<h1 align="center">中文公文写作 Pro（Skill 扩展版）</h1>
+<h1 align="center">中文公文写作 Pro（云端扩展版）</h1>
 
 <p align="center">
-  <a href="https://github.com/gongyu0918-debug/official-writing-pro-client/releases/tag/v1.0.8"><img src="https://img.shields.io/badge/版本-v1.0.8-2563eb" alt="Version" /></a>
+  <a href="https://github.com/gongyu0918-debug/official-writing-pro-client/releases/tag/v1.0.9"><img src="https://img.shields.io/badge/版本-v1.0.9-2563eb" alt="Version" /></a>
   <a href="https://skillhub.cn/skills/user_f3d82da7/official-writing-pro"><img src="https://img.shields.io/badge/SkillHub-国内直连安装-16a34a" alt="SkillHub" /></a>
   <a href="https://afdian.com/a/dianzhihudie"><img src="https://img.shields.io/badge/爱发电-电纸蝴蝶-946ce6" alt="爱发电" /></a>
 </p>
 
 <p align="center">
-  <strong>面向 AI 助手的公文写作与版式辅助技能，内置四大核心引擎，辅助生成可编辑 Word 参考草稿与排版效果预览 PDF——电脑免装字体，全程不消耗本地 AI 额度。</strong><br/>
-  <sub>依附于 WorkBuddy / SkillHub 及 Claude Code、Cursor、Codex、OpenClaw、Antigravity 等 AI 助手运行 · 本地开源免费版见 <a href="https://github.com/gongyu0918-debug/chinese-official-writing-skill">chinese-official-writing-skill</a></sub>
+  <strong>帮职场人与机关事业单位高效写出规范、少修改的中文公文、工作材料与新闻稿——写稿、改稿、审校这些最耗字数的重活全在云端跑（不占用你自己的大模型额度；本机 AI 助手只负责加载技能、传话和收文件），电脑免装公文字体直接导出可编辑 Word 和预览 PDF。</strong><br/>
+  <sub>适配 SkillHub、WorkBuddy 及 Claude Code、Codex、Antigravity 等常用智能体 · 开源免费本地版见 <a href="https://github.com/gongyu0918-debug/chinese-official-writing-skill">chinese-official-writing-skill</a></sub>
 </p>
 
-## 模拟效果对比
+## 排版效果对比
 
-以下展示图均采用虚构单位模拟演示，呈现实际排版效果。
+以下展示图均采用虚构单位演示，呈现实际导出效果。
 
-**开源免费版 vs Pro 版首页模拟对比**——版头比例、字体效果、行距与整体版式质感一目了然：
+**开源免费版 vs Pro 版首页对比**——版头比例、字号行距与整体质感一目了然：
 
-![开源免费版与 Pro 版首页模拟对比](https://github.com/gongyu0918-debug/official-writing-pro-client/releases/download/v1.0.8/demo-free-vs-pro-page1-compare.png)
+![开源免费版与 Pro 版首页对比](https://github.com/gongyu0918-debug/official-writing-pro-client/releases/download/v1.0.9/demo-free-vs-pro-page1-compare.png)
 
-**多红头、签报单与复杂宽表模拟演示**：
+**多单位联合红头、签报呈批单与复杂横排宽表**：
 
-![常见公文版式模拟演示](https://github.com/gongyu0918-debug/official-writing-pro-client/releases/download/v1.0.8/demo-pro-capabilities-showcase.png)
+![常见公文版式演示](https://github.com/gongyu0918-debug/official-writing-pro-client/releases/download/v1.0.9/demo-pro-capabilities-showcase.png)
 
-**双页红头请示模拟演示**——输出可编辑 Word 参考草稿与排版效果预览 PDF，方便内部校对修改：
+**双页红头请示**——同步输出可编辑 Word 与排版预览 PDF，方便核对修改：
 
-![双页红头请示模拟演示](https://github.com/gongyu0918-debug/official-writing-pro-client/releases/download/v1.0.8/demo-gbt9704-qingshi-pro-calibrated.png)
+![双页红头请示演示](https://github.com/gongyu0918-debug/official-writing-pro-client/releases/download/v1.0.9/demo-gbt9704-qingshi-pro-calibrated.png)
 
-## Pro 专属四大核心引擎
+## 和免费版相比，线上 Pro 版有什么不一样？
 
-- **公文规则引擎**：搭载更深层的写作规范与场景校准，辅助把握行文分寸与公文语感，减少生硬套话。
-- **云端精排引擎**：内置公文字库与精密版式排版能力，电脑免装字体，辅助生成可编辑 Word 参考草稿与排版效果预览 PDF。
-- **红头与宽表引擎**：专攻多单位联合红头、签报呈批、复杂合并单元格与跨页横向宽表排版参考，版面越复杂越稳。
-- **红笔精校引擎**：辅助发前逐句排查语病与明显数字不一致、支持只改指定字句不动其余全文，以及把格式杂乱的旧文档重排为规范参考稿。
-
-| 维度 | 开源免费版（本地 Skill） | Pro 扩展版（辅助技能） |
+| 维度 | 开源免费版（本地 Skill） | Pro 云端版（SkillHub PaySkill） |
 | --- | --- | --- |
-| **写作规则** | 基础开源规则 | **公文规则引擎**（深度规则 + 场景校准） |
-| **字体与排版** | 依赖电脑本地字体 | **云端精排引擎**（免装字体，Word 草稿 + 预览 PDF） |
-| **红头与表格** | 常规单红头与基础表格 | **红头与宽表引擎**（多红头、签报、复杂宽表） |
-| **审校与重排** | 基础写稿与审稿 | **红笔精校引擎**（辅助挑错、定点精修、旧稿重排） |
-| **模型额度** | 消耗本地 AI 额度 | 远程辅助处理，不消耗本地 AI 额度 |
+| **写稿与审校** | 通用开源规则 | 深度公文规则与场景校准，支持只改指定字句不动全文、代入领导/财政视角只审不改 |
+| **字体与排版** | 依赖电脑本地公文字体 | **电脑免装字体**，云端自带完整公文字库，直接导出可编辑 Word + 预览 PDF |
+| **复杂版式** | 常规单红头与基础表格 | 单/多单位联合红头、上行签发人、签报呈批单、简报与跨页横排宽表 |
+| **旧文档整理** | 基础局部修改 | 乱格式旧 `.docx` / `.txt` / `.pdf` 一键按公文规范重排并附批注建议 |
+| **模型额度** | 全部消耗你自己的模型额度 | **文稿生成、改稿与审校在云端完成，不占你自己的大头额度**（仅本机助手加载技能与传话走本地） |
 
-## 三步上手（先免费试 1 篇）
+## 试试这样用（先免费试 1 次）
 
-1. **安装 Skill**：通过 [SkillHub 一键安装](https://skillhub.cn/skills/user_f3d82da7/official-writing-pro)（推荐，国内直连），或前往 [Releases 最新版](https://github.com/gongyu0918-debug/official-writing-pro-client/releases/latest) 下载离线技能包。
-2. **免费试 1 篇**：装好后对 AI 说 **「领取公文写作 Pro 免费试用」**，免费体验 1 篇参考稿起草、审校或版式整理（聊需求、查样式、查次数均不扣费）。
-3. **直接提要求**：像发微信一样说清需求即可，例如「帮我起草一篇冬季消防排查通知参考稿，发各社区和物业，不要自己加罚款条款，导出带红头的 Word 参考稿和预览 PDF」。
+1. **安装技能**：前往 [SkillHub 一键安装](https://skillhub.cn/skills/user_f3d82da7/official-writing-pro)（推荐，国内直连），或在 [Releases 最新版](https://github.com/gongyu0918-debug/official-writing-pro-client/releases/latest) 下载离线包放入技能目录。
+2. **领 1 次免费体验**：装好后对 AI 说 **「领一下公文写作 Pro 免费试用」**（聊思路、问怎么写、查价目和查余额均不扣本技能次数）。
+3. **像平时发微信一样开口就行**：
+   - **联合红头通知**：`帮我写份安全生产排查通知，星海集团安全部和综合部联合发给各分公司，重点查用电和消防，月底前报排查表，导出联合红头 Word 和预览 PDF。`
+   - **年度总结暨明年计划**：`帮我写份运营管理部年度工作总结和明年计划，履约率从92%升到96.5%、回访38家客户、降本4.2%，明年重点抓交付提速，今年指标做成表导出 Word 和预览 PDF。`
+   - **发前把关（只审不改）**：`帮我从分管领导和财政审核的角度把把关，只审不改，看看这份经费请示有没有越权、算账错或者踩雷的地方。`
+   - **乱格式旧文档重排**：`把这份旧 Word 按规范公文版式重新整理，导出可编辑 Word、预览 PDF 和批注建议，别改原文事实。`
 
 ## 费用与获取方式
 
 | 方案 | 费用 | 说明 | 开通方式 |
 | --- | :---: | --- | --- |
-| **首次体验** | **¥0** | 新设备免费体验 1 篇（起草、审校或重排参考均可） | 装好后直接对话领取 |
-| **单篇按次** | **¥0.99**（重排）<br/>**¥1.99**（写稿/审稿） | 含当篇多次微调与换样式重导 | 对话内用 **支付宝 AI 付** 直接付 |
-| **30 天月卡** | **¥9.90** | 60 次通用，最多绑 3 台电脑，未激活不计时，续码自动叠加 | 对话内用 **支付宝 AI 付**，或在 [爱发电](https://afdian.com/a/dianzhihudie) 获取激活码 |
+| **首次体验** | **¥0** | 新设备 7 天内免费体验 1 次（写稿、审校或旧文档重排均可） | 装好后直接对话领取 |
+| **轻量体验包** | **¥0.99** | **3 天 · 4 次通用**（写稿/改稿/审校/重排通扣，折合 ¥0.25/次） | 对话内用 **支付宝 AI 付** 直接付 |
+| **一周集中包** | **¥1.99** | **7 天 · 10 次通用**（适合一周集中赶材料与多轮改稿，折合 ¥0.20/次） | 对话内用 **支付宝 AI 付** 直接付 |
+| **季度通用包（推荐）** | **¥9.90** | **90 天 · 80 次通用**（折合 ¥0.12/次，限绑 3 台电脑，未到期续购次数自动叠加） | 对话内用 **支付宝 AI 付**，或在 [爱发电](https://afdian.com/a/dianzhihudie) 赞助获取激活码 |
 | **WorkBuddy 商店版（买断）** | **¥6** | 推广期一次性买断，本地运行（消耗你自己的模型额度） | 前往 [WorkBuddy 商店](https://www.workbuddy.cn/share/asset?shareCode=P6htOumPguAcTUxFBkHF0y&sig=pHEnXmXt4NYWHRgR) 直接安装 |
 
-- **对话内付款（支付宝 AI 付）**：在 SkillHub 开启**「支付宝 AI 付」**后，直接对 AI 说「开通公文写作 Pro 月卡」或「这篇按次付款」即可完成。
-- **爱发电获取月卡激活码**：在 [爱发电 · 电纸蝴蝶](https://afdian.com/a/dianzhihudie) 选择 9.90 元月卡档位，私信自动发 `OWP-...` 激活码，发给 AI 一句 **「激活公文写作 Pro：OWP-你的激活码」** 即可绑定。
-- 异常中断或生成失败自动退回本次次数，绝不白扣。
+- **对话内付款（支付宝 AI 付）**：对 AI 说「开通公文写作 Pro 90 天 80 次季度包」「买个 3 天 4 次体验包」或「买个 7 天 10 次一周包」即可完成。
+- **爱发电获取季度包激活码**：在 [爱发电 · 电纸蝴蝶](https://afdian.com/a/dianzhihudie) 选择 ¥9.90 方案，私信自动发 `OWP-...` 激活码（90 天 · 80 次通用，未激活不开始计时），发给 AI 一句 **「帮我激活公文写作 Pro 激活码 OWP-...」** 即可绑定。
+- 仅在正式出稿、审校或重排成功时扣 1 次，远程异常自动退回，绝不白扣；同时持有短期体验包与季度包时自动优先消耗先到期次数。
 
 ## 爱发电赞助
 
@@ -71,6 +71,6 @@
 
 ## 使用说明
 
-- 生成的文本、Word 与 PDF 均由 AI 辅助产出，供日常写作与版式参考；正式使用前请自行核实内容，并按本单位流程审核签发。
-- 涉密或未脱敏的内部材料请使用本地运行的开源免费版 [chinese-official-writing-skill](https://github.com/gongyu0918-debug/chinese-official-writing-skill)，避免上传至远程环境。
+- 生成的文本、Word 与预览 PDF 仅供日常拟稿与版式参考，不代表任何机关或单位的正式发文，不生成印章；正式发出前请核实内容并按本单位流程审签。
+- **涉密文件及未经脱敏的内部敏感材料请勿上传远程处理**，请改用本地运行的开源免费版 [chinese-official-writing-skill](https://github.com/gongyu0918-debug/chinese-official-writing-skill)。
 - 反馈与许可：[SkillHub 评论区](https://skillhub.cn/skills/user_f3d82da7/official-writing-pro) · [GitHub Issues](https://github.com/gongyu0918-debug/official-writing-pro-client/issues) · [LICENSE](LICENSE)

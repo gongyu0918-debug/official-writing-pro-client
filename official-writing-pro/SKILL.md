@@ -1,17 +1,17 @@
 ---
 name: official-writing-pro
 slug: official-writing-pro
-version: 1.0.8
+version: 1.0.9
 displayName: 中文公文写作Pro
-summary: 面向 AI 助手的中文公文写作与版式辅助技能，内置公文规则引擎、云端精排引擎、红头与宽表引擎和红笔精校引擎，辅助生成可编辑 Word 参考草稿与排版效果预览 PDF。
-description: 面向 AI 助手的中文公文写作、改稿、审校与版式整理辅助技能，搭载公文规则引擎、云端精排引擎、红头与宽表引擎和红笔精校引擎，电脑免装字体，辅助生成可编辑 Word 参考草稿与排版效果预览 PDF，覆盖请示、报告、通知、通报、批复、函、纪要、方案、制度、总结、讲话和新闻稿等常见办公材料。
+summary: 中文公文写作、改稿、发前审校与旧文档重排云端技能，文稿生成与审校在云端运行（不占本地模型大头额度，仅助手加载技能与传话走本地）且免装字体导出 Word 与预览 PDF。
+description: 面向职场人与机关事业单位的中文公文写作、改稿、发前审校与旧文档重排技能。文稿起草、改写与审校由云端模型独立完成（生成过程不占用你自己的模型额度，仅本机助手加载技能与传话走本地），自带完整公文字库，电脑免装字体即可生成可编辑 Word 与预览 PDF，覆盖联合红头、上行签发人、签报呈批单、复杂宽表及常见公文材料。
 metadata:
   tags: chinese, official-document, writing, gongwen, docx, payskill, alipay-a2m
 ---
 
-# 中文公文写作 Pro（AI 助手辅助技能）
+# 中文公文写作 Pro
 
-本 Skill 为依附于 AI 助手运行的公文写作与版式辅助技能，内置**公文规则引擎、云端精排引擎、红头与宽表引擎、红笔精校引擎**四大核心模块，辅助生成可编辑 Word 参考草稿与排版效果预览 PDF，电脑免装字体、不消耗本地大模型额度。全部远程处理能力通过同目录脚本 `scripts/payskill_client.py` 调用；拿到返回的参考稿件与本地文件后直接原样呈送用户，不在本地二次重写，并**务必将返回的 `compliance_notice` 附在回复末尾**。日常对话示例见同目录 `HOW_TO_USE.md`。
+面向职场人与机关事业单位的中文公文写作、改稿、审校与旧文档重排技能。文稿生成与审校过程由云端主力模型完成（不占用用户自己的大模型额度；本机 AI 助手仅负责加载技能、传话和接收文件），自带完整公文字库，电脑免装字体即可生成可编辑 Word 与排版预览 PDF。全部远程能力通过同目录脚本 `scripts/payskill_client.py` 调用；拿到返回的稿件与本地文件后直接原样呈送用户，不在本地二次重写，并**务必将非空 `compliance_notice` 附在回复末尾**。自然语言示例见同目录 `HOW_TO_USE.md`。
 
 ## 1. 功能清单与调用方式
 
@@ -84,7 +84,7 @@ python3 -X utf8 "<Skill目录>/scripts/payskill_client.py" render-docx \
 - 本技能仅用于合法的日常办公写作、审校与版式参考，不生成印章；明显超出办公写作范围的请求请在本地直接礼貌婉拒，不调用远程脚本。
 
 以下引导与查询均不扣次：
-- 用户只问怎么写时，在本地说明此阶段不扣次，给出一句引导“帮我起草一篇 XXX 参考稿，重点写 XXX，不要写 XXX”和 1 个简短示例。
+- 用户只问怎么写时，在本地说明此阶段不扣次，自然引导其说清写什么、给谁看、有哪些重点，并给 1 个简短企业办公示例（如星海集团安全排查通知或年度总结）。
 - 查最新价目、样式与公告：`python3 -X utf8 "<Skill目录>/scripts/payskill_client.py" catalog`
 - 查剩余次数、到期日与已绑设备：`python3 -X utf8 "<Skill目录>/scripts/payskill_client.py" status`
 - 查单篇窗口余量：`python3 -X utf8 "<Skill目录>/scripts/payskill_client.py" followup-status`
@@ -102,11 +102,14 @@ python3 -X utf8 "<Skill目录>/scripts/payskill_client.py" render-docx \
 
 下单前先调用 `catalog` 展示实时价格与使用须知，征得用户同意后再带 `--accept-terms` 创建订单。
 
-- **开通或续费 30 天月卡（支付宝 AI 付）**：
-  1. 执行 `buy-probe --accept-terms` 生成 402 账单，获得 `payment_needed_file` 与 `resource_url`。
-  2. 执行 `buy-pay --accept-terms --session-id "<当前会话ID>" --intent-summary "原始请求：开通中文公文写作Pro月卡"`（或直接交由宿主 `alipay-payment-skill` 对该 `payment_needed_file` 与 `resource_url` 执行 `alipay-bot 402-buyer-pay`）。若返回确认链接或二维码，原样展示给用户。
+- **开通或续购通用次卡（支付宝 AI 付，推荐）**：
+  - 季度通用包（9.90 元 · 90 天 80 次）：`buy-probe --plan pack_80 --accept-terms`
+  - 一周集中包（1.99 元 · 7 天 10 次）：`buy-probe --plan pack_10 --accept-terms`
+  - 轻量体验包（0.99 元 · 3 天 4 次）：`buy-probe --plan pack_4 --accept-terms`
+  1. 执行上述 `buy-probe` 生成 402 账单，获得 `payment_needed_file` 与 `resource_url`。
+  2. 执行 `buy-pay --accept-terms --session-id "<当前会话ID>" --intent-summary "原始请求：开通中文公文写作Pro次卡"`（或直接交由宿主 `alipay-payment-skill` 对该 `payment_needed_file` 与 `resource_url` 执行 `alipay-bot 402-buyer-pay`）。若返回确认链接或二维码，原样展示给用户。
   3. 用户确认后执行 `buy-query` 自动查询并完成绑定（若由宿主直接执行 `alipay-bot 402-query-payment-status` 拿到了 200 交付 JSON，可传给 `buy-complete --delivery-json '<JSON>'`）。
-- **单篇按次付款（支付宝 AI 付）**：按任务执行 `pay-once-draft`、`pay-once-review`、`pay-once-format` 或 `pay-once-render-docx` 并带 `--accept-terms` → 执行 `buy-pay --accept-terms --session-id "<当前会话ID>" --intent-summary "原始请求：<任务概述>" --out-dir "<本地保存目录>"`（待确认时用户付完执行 `buy-query --out-dir "<本地保存目录>"`）即可保存参考文件与精修票据。
+- **单篇按次付款（兼容路径，支付宝 AI 付）**：按任务执行 `pay-once-draft`、`pay-once-review`、`pay-once-format` 或 `pay-once-render-docx` 并带 `--accept-terms` → 执行 `buy-pay --accept-terms --session-id "<当前会话ID>" --intent-summary "原始请求：<任务概述>" --out-dir "<本地保存目录>"`（待确认时用户付完执行 `buy-query --out-dir "<本地保存目录>"`）即可保存参考文件与精修票据。
 - **激活码绑定（多设备复用与续码叠加）**：`python3 -X utf8 "<Skill目录>/scripts/payskill_client.py" activate --code "<OWP-XXXX-XXXX-XXXX-XXXX>"`
 
 ## 4. 使用说明与注意事项
