@@ -59,12 +59,10 @@
 | **轻量体验包** | **¥0.99** | **3 天 · 4 次通用**（写稿/改稿/审校/重排通扣，折合 ¥0.25/次） | 对话内用 **支付宝 AI 付**，或在 [爱发电主页](https://afdian.com/a/dianzhihudie) 买激活码（¥1.00） |
 | **一周集中包** | **¥1.99** | **7 天 · 10 次通用**（适合一周集中赶材料与多轮改稿，折合 ¥0.20/次） | 对话内用 **支付宝 AI 付**，或在 [爱发电主页](https://afdian.com/a/dianzhihudie) 买激活码 |
 | **季度通用包（推荐）** | **¥9.90** | **90 天 · 80 次通用**（折合 ¥0.12/次，限绑 3 台电脑，未到期续购次数自动叠加） | 对话内用 **支付宝 AI 付**，或在 [爱发电主页](https://afdian.com/a/dianzhihudie) 买激活码 |
-| **WorkBuddy 商店版** | **¥6** | 推广期一次性买断，本地运行，消耗你自己的模型额度 | 前往 [WorkBuddy 商店](https://www.workbuddy.cn/share/asset?shareCode=P6htOumPguAcTUxFBkHF0y&sig=pHEnXmXt4NYWHRgR) 直接安装 |
-| **完整版 Skill** | **¥29.90** | 一次性买断，含后续更新与私信反馈优先排期，纯本地运行，消耗你自己的模型额度，限个人自用、禁转售 | 前往 [爱发电主页](https://afdian.com/a/dianzhihudie)「商品」区下单自动发网盘链接 |
+| **WorkBuddy 商店版** | **¥6** | 推广期定价 6 元/永久使用，消耗你自己的模型额度 | 前往 [WorkBuddy 商店](https://www.workbuddy.cn/share/asset?shareCode=P6htOumPguAcTUxFBkHF0y&sig=pHEnXmXt4NYWHRgR) 直接安装 |
 
 - **对话内付款（支付宝 AI 付）**：对 AI 说「开通公文写作 Pro 90 天 80 次季度包」「买个 3 天 4 次体验包」或「买个 7 天 10 次一周包」即可完成。
 - **爱发电主页购买激活码**：前往 [爱发电 · 电纸蝴蝶](https://afdian.com/a/dianzhihudie)「商品」区按需选三档，下单自动私信发 `OWP-...` 激活码，未激活不开始计时；发给 AI 一句 **「帮我激活公文写作 Pro 激活码 OWP-...」** 即可绑定。
-- **获取完整版 Skill**：如果你习惯在 Claude Code、Codex、Cursor、Trae 或 OpenClaw 里纯本地运行，不想把文稿传到远程服务器，可以前往 [爱发电 · 电纸蝴蝶](https://afdian.com/a/dianzhihudie)「商品」区购买完整版 Skill，¥29.90 一次性买断，含后续持续更新，使用中遇到问题或想要新功能可直接私信反馈、优先排期处理，下单自动发百度网盘链接。它消耗你自己的模型额度，仅限本人自用、严禁二次转售。
 - 仅在正式出稿、审校或重排成功时扣 1 次，远程异常自动退回，绝不白扣；同时持有短期体验包与季度包时自动优先消耗先到期次数。
 
 ## 爱发电赞助
@@ -74,5 +72,5 @@
 ## 使用说明
 
 - 生成的文本、Word 与预览 PDF 仅供日常拟稿与版式参考，不代表任何机关或单位的正式发文，不生成印章；正式发出前请核实内容并按本单位流程审签。
-- **涉密文件及未经脱敏的内部敏感材料请勿上传远程处理**，请改用本地运行的开源免费版 [chinese-official-writing-skill](https://github.com/gongyu0918-debug/chinese-official-writing-skill) 或在 [爱发电主页](https://afdian.com/a/dianzhihudie) 获取完整版 Skill。
+- **涉密文件及未经脱敏的内部敏感材料请勿上传远程处理**，请改用本地运行的开源免费版 [chinese-official-writing-skill](https://github.com/gongyu0918-debug/chinese-official-writing-skill)。
 - 反馈与许可：[SkillHub 评论区](https://skillhub.cn/skills/user_f3d82da7/official-writing-pro) · [GitHub Issues](https://github.com/gongyu0918-debug/official-writing-pro-client/issues) · [LICENSE](LICENSE)
